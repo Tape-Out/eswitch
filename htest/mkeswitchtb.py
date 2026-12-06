@@ -362,9 +362,21 @@ module mkEswitch{label}Tb(Empty);
     case (s)
       0: wr(12'h004, 32'hFFFFFFFF);   // porten 全开
       1: wr(12'h000, 32'h00000003);   // en + learn
+      2: begin
+        let x <- d.regs.access(RegReq {{ addr: 12'h0F4, write: False, wdata: 0, wstrb: 4'hF }});
+        if (x.rdata != 32'h0700_0002) begin $display("FAIL arch_id %08h", x.rdata); bad <= True; end
+      end
+      3: begin
+        let x <- d.regs.access(RegReq {{ addr: 12'h0F8, write: False, wdata: 0, wstrb: 4'hF }});
+        if (x.rdata != 32'h{((entries << 8) | (ports << 1) | int(vlan)):08X}) begin $display("FAIL cap %08h", x.rdata); bad <= True; end
+      end
+      4: begin
+        let x <- d.regs.access(RegReq {{ addr: 12'h0FC, write: False, wdata: 0, wstrb: 4'hF }});
+        if (x.rdata != 32'h0001_0000) begin $display("FAIL version %08h", x.rdata); bad <= True; end
+      end
       default: ph <= Send0;
     endcase
-    if (s < 2) s <= s + 1; else s <= 0;
+    if (s < 5) s <= s + 1; else s <= 0;
   endrule
 
   // 一帧一帧灌进去。最后一个字节带 last，发送器自己补 CRC。

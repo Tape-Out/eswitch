@@ -1,6 +1,6 @@
 name: eswitch
 version: 0.1.0
-spec: '0.1'
+spec: '0.3'
 kind: ip
 lang: bsv
 identity:
@@ -40,12 +40,6 @@ features:
   vlan:
     type: bool
     default: false
-    area:
-      points:
-        '2': 546.0
-        '3': -90.16
-        '4': -63.0
-      per: ports
 test:
   skip:
   - ports: 8
@@ -73,79 +67,3 @@ deps:
   hwcore: ^0.1
   amba: ^0.1
   emac: ^0.1
-area:
-  base:
-    points:
-      '2': 55761.16
-      '3': 73222.8
-      '4': 89954.48
-    per: ports
-  margin: 0.0533
-  model: points-additive
-  error:
-    bound: 0.043
-    sign: over
-    note: parameter curves stored as measured points, one knob at a time with 
-      the rest at their defaults, then added; the worst under estimate found so 
-      far is the cross point macEntries 24 with eight ports and VLAN on, which 
-      came in 4.31 percent under before the lift
-  measured:
-  - at:
-      ports: 2
-      vlan: false
-      macEntries: 16
-    um2: 55761.16
-  - at:
-      ports: 3
-      vlan: false
-      macEntries: 16
-    um2: 73222.8
-  - at:
-      ports: 4
-      vlan: false
-      macEntries: 16
-    um2: 89954.48
-  - at:
-      ports: 2
-      vlan: true
-      macEntries: 16
-    um2: 56307.16
-  - at:
-      ports: 3
-      vlan: true
-      macEntries: 16
-    um2: 73132.64
-  - at:
-      ports: 4
-      vlan: true
-      macEntries: 16
-    um2: 89891.48
-  - at:
-      ports: 4
-      macEntries: 4
-      vlan: false
-    um2: 64218.56
-  - at:
-      ports: 4
-      macEntries: 32
-      vlan: false
-    um2: 122829.56
-  - at:
-      ports: 4
-      macEntries: 64
-      vlan: false
-    um2: 190487.64
-  corner:
-    tool: ecc
-    pdk: ics55
-    freq_mhz: 100
-    measured: '2026-09-30'
-    toolchain: bsc 2026.01 · yosys 0.68+195 · ecc 0.1.0a11
-    gen_digest: sha256:d1b66ef104c6a935
-  params:
-    macEntries:
-      points:
-        '4': -25735.92
-        '16': 0.0
-        '32': 32875.08
-        '64': 100533.16

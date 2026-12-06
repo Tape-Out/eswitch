@@ -281,6 +281,11 @@ module mkEswitch#(EswitchCfg cfg)(EswitchIfc#(aw, dw, ports, macEntries))
     end
     r.maclo_in(lo);
     r.machi_in(hi);
+    Bit#(8) meB = fromInteger(valueOf(macEntries));
+    Bit#(7) npB = fromInteger(valueOf(ports));
+    r.arch_id_in(32'h0700_0002);
+    r.cap_in({16'b0, meB, npB, pack(cfg.vlan)});
+    r.version_in(32'h0001_0000);
   endrule
 
   interface regs = r.regs;
